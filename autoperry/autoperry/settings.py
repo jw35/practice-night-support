@@ -54,6 +54,7 @@ MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
+    'webapp.middleware.ClientIPMiddleware',
     'webapp.middleware.MyBrokenLinkEmailsMiddleware',
     'webapp.middleware.BlockIPMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
