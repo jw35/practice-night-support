@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.core.mail import mail_managers
 from django.middleware.common import BrokenLinkEmailsMiddleware
 from django.http import HttpResponseForbidden
 from django.urls import is_valid_path
@@ -43,7 +44,7 @@ class MyBrokenLinkEmailsMiddleware(BrokenLinkEmailsMiddleware):
                 ua = request.META.get("HTTP_USER_AGENT", "<none>")
                 x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
                 ip = request.client_ip
-                self.send_mail(
+                mail_managers(
                     "Broken %slink on %s"
                     % (
                         (
