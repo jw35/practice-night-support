@@ -4,6 +4,7 @@ from django.middleware.common import BrokenLinkEmailsMiddleware
 from django.http import HttpResponseForbidden
 from django.urls import is_valid_path
 
+from ipaddress import ip_address, ip_network
 from urllib.parse import urlparse
 
 from ipware import get_client_ip
@@ -63,7 +64,7 @@ class MyBrokenLinkEmailsMiddleware(BrokenLinkEmailsMiddleware):
         """
         Return True if the given request came from one of our
         pages - not from some other server and not apparently
-        from a non-existent age on our server.
+        from a non-existent page on our server.
         """
 
         # Nothing we can do unless referer is set
@@ -85,12 +86,16 @@ class MyBrokenLinkEmailsMiddleware(BrokenLinkEmailsMiddleware):
             if not ours:
                 return True
 
+        # Also return true if the requested URI is one of a list of common probe targets
+        if request.get_full_path() in getattr(settings, "COMMON_PROBE_TARGETS", []):
+            return True
+
+
         # Otherwise devolve to the standard code
         return BrokenLinkEmailsMiddleware.is_ignorable_request(self, request, uri, domain, referer)
 
 # Copied in a hurry from https://medium.com/@chko/how-to-block-malicious-ips-in-django-with-middleware-c60651963b64
-# List of blocked IP addresses
-BLOCKED_IPS = ["107.174.244.120", "196.251.70.5", "196.251.70.8"]
+# List in settings as BLOCKED_IPS
 
 class BlockIPMiddleware:
 
@@ -99,7 +104,10 @@ class BlockIPMiddleware:
 
     def __call__(self, request):
 
-        if request.client_ip in BLOCKED_IPS:
-            return HttpResponseForbidden("Access Denied")
+        client = ip_address(request.client_ip)
+
+        for blocked in getattr(settings, "BLOCKED_IPS", []):
+            if client in ip_network(blocked):
+                return HttpResponseForbidden("Access Denied")
 
         return self.get_response(request)

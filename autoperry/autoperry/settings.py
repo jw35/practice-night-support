@@ -216,3 +216,46 @@ LOGGING = {
 
 WEBAPP_SCHEME = 'http'
 WEBAPP_DOMAIN = '127.0.0.1:8000'
+
+# Blocked addresses for BlockIPMiddleware
+# Anything ipaddress.ip_netwoek accepts, incliuding
+# bare IP address (v4 or v6) or network/mask or network/prefix
+
+BLOCKED_IPS = ["107.174.244.120", "196.251.70.5", "196.251.70.8"]
+
+# Common probe targets - used to prevent false alarms in MyBrokenLinkEmailsMiddleware
+
+COMMON_PROBE_TARGETS = [
+    "/.well-known/ai-plugin.json",
+    "/.well-known/assetlinks.json",
+    "/.well-known/oauth-protected-resource",
+    "/.env.local",
+    "/.env.production",
+    "/.vite/manifest.json",
+    "/.well-known/apple-app-site-association",
+    "/.well-known/openid-configuration",
+    "/api/schema/",
+    "/appsettings.json",
+    "/asset-manifest.json",
+    "/build-manifest.json",
+    "/config.js",
+    "/config.json",
+    "/docker-compose.yml",
+    "/env-config.js",
+    "/firebase-config.json",
+    "/graphql",
+    "/local_settings.py",
+    "/manifest.json",
+    "/mix-manifest.json",
+    "/ngsw.json",
+    "/openapi.json",
+    "/package.json",
+    "/runtime-config.js",
+    "/service-worker.js",
+    "/settings.json",
+    "/settings.py",
+    "/sitemap.xml",
+    "/sw.js",
+    "/swagger.json",
+    "/webpack-manifest.json",
+]
