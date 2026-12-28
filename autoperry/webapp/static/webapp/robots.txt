@@ -1,0 +1,10 @@
+# Minimal robots.txt file
+
+# The non-standard 'Allow' lines work for Google and Google-compatible
+# spiders and allow indexing of the index page and all of /help/
+# Anything not successfully allowed is denied.
+
+User-agent: *
+Allow: /$
+Allow: /help/
+Disallow:
