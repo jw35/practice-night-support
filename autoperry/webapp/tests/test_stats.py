@@ -148,6 +148,22 @@ class PermissionsTestCase(TestCase):
         cls.now = now
 
 
+    def test_helpers_wanted_before_first_event(self):
+
+        data = build_stats_screen(self.event1.start - timedelta(days=1))
+
+        self.assertEqual(data['event_totals']['helpers_wanted'], 0)
+        self.assertEqual(data['month_summary'], [])
+
+    def test_helpers_wanted_for_cancelled_month(self):
+
+        self.event4.cancelled = self.now
+        self.event4.save()
+        data = build_stats_screen(self.now)
+
+        self.assertEqual(data['month_summary'][1]['helpers_wanted'], 0)
+        self.assertEqual(data['event_totals']['helpers_wanted'], 3)
+
     def test_overall(self):
 
         data = build_stats_screen(self.now)

@@ -157,7 +157,7 @@ def build_stats_screen(now):
             cancelled_events=Count('id', filter=~Q(cancelled=None)),
             owners=Count('owner', distinct=True, filter=Q(cancelled=None)),
             locations=Count('location', distinct=True, filter=Q(cancelled=None)),
-            helpers_wanted=Sum('helpers_required', filter=Q(cancelled=None)),
+            helpers_wanted=Sum('helpers_required', filter=Q(cancelled=None), default=0),
         )
     )
 
@@ -184,7 +184,7 @@ def build_stats_screen(now):
             cancelled_events=Count('id', filter=~Q(cancelled=None)),
             owners=Count('owner', distinct=True, filter=Q(cancelled=None)),
             locations=Count('location', distinct=True, filter=Q(cancelled=None)),
-            helpers_wanted=Sum('helpers_required', filter=Q(cancelled=None))
+            helpers_wanted=Sum('helpers_required', filter=Q(cancelled=None), default=0)
         )
         .order_by()
     )
