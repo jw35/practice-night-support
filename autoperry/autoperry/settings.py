@@ -53,9 +53,10 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
-    'django.middleware.common.CommonMiddleware',
     'webapp.middleware.ClientIPMiddleware',
+    # Responses run in reverse order: apply slash redirects before reporting 404s.
     'webapp.middleware.MyBrokenLinkEmailsMiddleware',
+    'django.middleware.common.CommonMiddleware',
     'webapp.middleware.BlockIPMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
