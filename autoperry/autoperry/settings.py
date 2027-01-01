@@ -226,13 +226,13 @@ BLOCKED_IPS = ["107.174.244.120", "196.251.70.5", "196.251.70.8"]
 # Common probe targets - used to prevent false alarms in MyBrokenLinkEmailsMiddleware
 
 COMMON_PROBE_TARGETS = [
-    "/.well-known/ai-plugin.json",
-    "/.well-known/assetlinks.json",
-    "/.well-known/oauth-protected-resource",
     "/.env.local",
     "/.env.production",
     "/.vite/manifest.json",
+    "/.well-known/ai-plugin.json",
     "/.well-known/apple-app-site-association",
+    "/.well-known/assetlinks.json",
+    "/.well-known/oauth-protected-resource",
     "/.well-known/openid-configuration",
     "/api/schema/",
     "/appsettings.json",
@@ -242,6 +242,7 @@ COMMON_PROBE_TARGETS = [
     "/config.json",
     "/docker-compose.yml",
     "/env-config.js",
+    "/env.js",
     "/firebase-config.json",
     "/graphql",
     "/local_settings.py",
